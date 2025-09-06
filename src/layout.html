@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{.title}}</title>
+    <link
+      rel="stylesheet"
+      href="https://preline.co/assets/css/main.min.css?v=3.0.1"
+    />
+    <link href="/static/output.css" rel="stylesheet" />
+  </head>
+
+  <body class="bg-gray-50 dark:bg-neutral-900">
+    {{if .title}} {{template "navbar.html" .}} {{else}}
+    <h1>LOGIN</h1>
+    {{end}}
+
+    <script src="https://preline.co/assets/vendor/preline/dist/index.js?v=3.0.1"></script>
+    <script src="/node_modules/preline/dist/preline.js"></script>
+  </body>
+</html>

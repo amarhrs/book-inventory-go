@@ -1,0 +1,162 @@
+{{ template "layout.html" .}}
+
+<div class="max-w-4xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14 mx-auto">
+  <div class="bg-white rounded-xl shadow-xs p-4 sm:p-7 dark:bg-neutral-800">
+    <form
+      action="{{if .payload}}/updateBook/{{.payload.ID}}{{else}}/book{{end}}"
+      method="post"
+    >
+      <div
+        class="grid sm:grid-cols-12 gap-2 sm:gap-4 py-8 first:pt-0 last:pb-0 border-t first:border-transparent border-gray-200 dark:border-neutral-700 dark:first:border-transparent"
+      >
+        <div class="sm:col-span-12">
+          <h2 class="text-lg font-semibold text-gray-800 dark:text-neutral-200">
+            {{if .payload}}Update Book{{else}}Add Book{{end}}
+          </h2>
+
+          {{if .message}}
+          <div
+            class="bg-red-50 border mt-2.5 border-red-200 text-sm text-red-800 rounded-lg p-4 dark:bg-red-800/10 dark:border-red-900 dark:text-red-500"
+            role="alert"
+            tabindex="-1"
+            aria-labelledby="hs-with-list-label"
+          >
+            <div class="flex">
+              <div class="shrink-0">
+                <svg
+                  class="shrink-0 size-4 mt-0.5"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="m15 9-6 6"></path>
+                  <path d="m9 9 6 6"></path>
+                </svg>
+              </div>
+              <div class="ms-4">
+                <h3 id="hs-with-list-label" class="text-sm font-semibold">
+                  A problem has been occurred while submitting your data.
+                </h3>
+                <div class="mt-2 text-sm text-red-700 dark:text-red-400">
+                  <ul class="list-disc space-y-1 ps-5">
+                    {{range .message}}
+                    <li>{{.}}</li>
+                    {{end}}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+          {{end}}
+        </div>
+
+        {{if .payload}}
+        <input type="hidden" name="_method" value="PUT" />
+        {{end}}
+
+        <div class="sm:col-span-3">
+          <label
+            for="title"
+            class="inline-block text-sm font-medium text-gray-600 mt-2.5 dark:text-neutral-200"
+          >
+            Title
+          </label>
+        </div>
+
+        <div class="sm:col-span-9">
+          <input id="title" type="text" name="title" value="{{if .form}}{{index
+          .form "title"}}{{else if .payload}}{{.payload.Title}}{{end}}"
+          class="py-1.5 sm:py-2 px-3 pe-11 block w-full border-gray-200
+          shadow-2xs sm:text-sm rounded-lg focus:border-blue-500
+          focus:ring-blue-500 disabled:opacity-50 disabled:pointer-events-none
+          dark:bg-neutral-800 dark:border-neutral-700 dark:text-neutral-200
+          dark:placeholder-neutral-500 dark:focus:ring-neutral-600" />
+        </div>
+
+        <div class="sm:col-span-3">
+          <label
+            for="author"
+            class="inline-block text-sm font-medium text-gray-600 mt-2.5 dark:text-neutral-200"
+          >
+            Author
+          </label>
+        </div>
+
+        <div class="sm:col-span-9">
+          <input id="author" type="text" name="author" value="{{if
+          .form}}{{index .form "author"}}{{else if
+          .payload}}{{.payload.Author}}{{end}}" class="py-1.5 sm:py-2 px-3 pe-11
+          block w-full border-gray-200 shadow-2xs sm:text-sm rounded-lg
+          focus:border-blue-500 focus:ring-blue-500 disabled:opacity-50
+          disabled:pointer-events-none dark:bg-neutral-800
+          dark:border-neutral-700 dark:text-neutral-200
+          dark:placeholder-neutral-500 dark:focus:ring-neutral-600" />
+        </div>
+
+        <div class="sm:col-span-3">
+          <label
+            for="stock"
+            class="inline-block text-sm font-medium text-gray-600 mt-2.5 dark:text-neutral-200"
+          >
+            Stock
+          </label>
+        </div>
+
+        <div class="sm:col-span-9">
+          <input id="stock" type="number" name="stock" value="{{if
+          .form}}{{index .form "stock"}}{{else if
+          .payload}}{{.payload.Stock}}{{end}}" class="py-1.5 sm:py-2 px-3 pe-11
+          block w-full border-gray-200 shadow-2xs sm:text-sm rounded-lg
+          focus:border-blue-500 focus:ring-blue-500 disabled:opacity-50
+          disabled:pointer-events-none dark:bg-neutral-800
+          dark:border-neutral-700 dark:text-neutral-200
+          dark:placeholder-neutral-500 dark:focus:ring-neutral-600" />
+        </div>
+
+        <div class="sm:col-span-3">
+          <div class="inline-block">
+            <label
+              for="description"
+              class="inline-block text-sm font-medium text-gray-600 mt-2.5 dark:text-neutral-200"
+            >
+              Description
+            </label>
+          </div>
+        </div>
+
+        <div class="sm:col-span-9">
+          <!-- prettier-ignore -->
+
+          <textarea
+            id="description"
+            name="description"
+            class="py-1.5 sm:py-2 px-3 block w-full border-gray-200 rounded-lg sm:text-sm focus:border-blue-500 focus:ring-blue-500 disabled:opacity-50 disabled:pointer-events-none dark:bg-neutral-800 dark:border-neutral-700 dark:text-neutral-200 dark:placeholder-neutral-500 dark:focus:ring-neutral-600"
+            rows="6"
+            placeholder="Add a cover letter or anything else you want to share."
+          >{{if .form}}{{index .form "description"}}{{else if .payload}}{{.payload.Description}}{{end}}</textarea>
+        </div>
+      </div>
+      <div class="mt-5 flex justify-end gap-x-2">
+        <a
+          href="/books"
+          type="button"
+          class="py-2 px-3 inline-flex items-center gap-x-2 text-sm font-medium rounded-lg border border-gray-200 bg-white text-gray-800 shadow-2xs hover:bg-gray-50 disabled:opacity-50 disabled:pointer-events-none focus:outline-hidden focus:bg-gray-50 dark:bg-transparent dark:border-neutral-700 dark:text-neutral-300 dark:hover:bg-neutral-800 dark:focus:bg-neutral-800"
+        >
+          Cancel
+        </a>
+        <button
+          class="py-2 px-3 inline-flex items-center gap-x-2 text-sm font-medium rounded-lg border border-transparent bg-blue-600 text-white hover:bg-blue-700 focus:outline-hidden focus:bg-blue-700 disabled:opacity-50 disabled:pointer-events-none"
+        >
+          Save changes
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
